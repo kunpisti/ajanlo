@@ -95,7 +95,7 @@
   <h2>Hogyan működik?</h2>
   <p class="lead">Három lépés, semmi bonyolult.</p>
   <ol class="steps">
-    <li><b>Jelentkezel ajánlónak</b>Kitöltöd a rövid űrlapot, és felhívunk egy kötetlen beszélgetésre.</li>
+    <li><b>Jelentkezel ajánlónak</b>Kitöltöd a rövid űrlapot, e-mailben elküldjük a részleteket.</li>
     <li><b>Bemutatod az ismerősödet</b>Ha valaki a környezetedben házat építene, felújítana, vagy energiatakarékos megoldást keres, összekötsz minket vele.</li>
     <li><b>Megkapod a jutalékod</b>Ha az ajánlásodból eladás lesz — ház vagy külön termék —, a jutalékod a tiéd. Egy háznál ez komoly összeg.</li>
   </ol>
@@ -255,7 +255,7 @@
       if (data.success) {
         document.getElementById('form').reset();
         btn.textContent = 'Jelentkezés elküldve ✓';
-        status.textContent = 'Köszönjük a jelentkezésed! Kun István hamarosan felhív.';
+        status.textContent = 'Köszönjük a jelentkezésed! E-mailben küldjük a részleteket, nézd meg a postaládádat.';
         status.style.color = 'var(--green2)';
         status.style.display = 'block';
       } else {
