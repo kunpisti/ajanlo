@@ -126,14 +126,9 @@
     </select>
     <label for="uzenet">Üzenet (nem kötelező)</label>
     <textarea id="uzenet" name="uzenet" rows="3" placeholder="Bármi, amit fontosnak tartasz"></textarea>
-    <button type="submit">Jelentkezem</button>
+    <button type="submit" id="submitBtn">Jelentkezem</button>
+    <div id="status" class="formnote" style="display:none;font-weight:700;font-size:15px"></div>
     <div class="formnote">A jelentkezés elküldésével hozzájárulsz, hogy Kun István a megadott elérhetőségeken felkeressen az ajánlói lehetőséggel kapcsolatban.</div>
-    <div id="fallback" style="display:none;margin-top:18px;background:var(--bg);border-radius:14px;padding:16px">
-      <p style="margin:0 0 10px"><b>Nem Gmailt használsz?</b> Semmi gond, három másik út is van:</p>
-      <p style="margin:0 0 8px">1. <a id="mailtoLink" href="#" style="color:var(--green2);font-weight:700">Küldés a saját levelezőprogramoddal</a></p>
-      <p style="margin:0 0 8px">2. <button type="button" id="copyBtn" style="width:auto;margin:0;padding:10px 18px;font-size:15px">Jelentkezés másolása</button> <span id="copyOk" style="display:none;color:var(--green2);font-weight:700">Másolva! Illeszd be egy e-mailbe: rezsimenteskeszhaz@gmail.com</span></p>
-      <p style="margin:0">3. Vagy hívj fel minket: <a href="tel:+36202863061" style="color:var(--green2);font-weight:700">+36 20 286 3061</a></p>
-    </div>
   </form>
 </main>
 
@@ -158,30 +153,42 @@
     var kor = document.getElementById('kor').value;
     var szint = document.getElementById('szint').value;
     var uzenet = document.getElementById('uzenet').value.trim();
-    var subject = 'Ajánló jelentkezés – ' + nev + ' (' + telepules + ')';
-    var body = 'Szia Pisti!\n\nAjánlónak jelentkezem.\n\n'
-      + 'Név: ' + nev + '\n'
-      + 'Telefon: ' + telefon + '\n'
-      + 'Település: ' + telepules + '\n'
-      + 'Kapcsolati kör: ' + kor + '\n'
-      + 'Magasabb szint: ' + szint + '\n'
-      + (uzenet ? 'Üzenet: ' + uzenet + '\n' : '')
-      + '\nKérlek, hívj vissza!';
-    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=rezsimenteskeszhaz@gmail.com&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    window.open(gmail, '_blank');
-    var mailto = 'mailto:rezsimenteskeszhaz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('mailtoLink').href = mailto;
-    var fb = document.getElementById('fallback');
-    fb.style.display = 'block';
-    fb.scrollIntoView({behavior:'smooth', block:'nearest'});
-    document.getElementById('copyBtn').onclick = function () {
-      var text = 'Tárgy: ' + subject + '\n\n' + body;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          document.getElementById('copyOk').style.display = 'inline';
-        });
+    var btn = document.getElementById('submitBtn');
+    var status = document.getElementById('status');
+    btn.disabled = true;
+    btn.textContent = 'Küldés folyamatban...';
+    status.style.display = 'none';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({
+        access_key: '25df091d-cf1b-4262-a52c-145188d5861c',
+        subject: 'Ajánló jelentkezés – ' + nev + ' (' + telepules + ')',
+        from_name: 'Ajánló elkapó oldal',
+        'Név': nev,
+        'Telefon': telefon,
+        'Település': telepules,
+        'Kapcsolati kör': kor,
+        'Magasabb szint': szint,
+        'Üzenet': uzenet || '-'
+      })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data.success) {
+        document.getElementById('form').reset();
+        btn.textContent = 'Jelentkezés elküldve ✓';
+        status.textContent = 'Köszönjük a jelentkezésed! Kun István hamarosan felhív.';
+        status.style.color = 'var(--green2)';
+        status.style.display = 'block';
+      } else {
+        throw new Error('send failed');
       }
-    };
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Jelentkezem';
+      status.textContent = 'A küldés nem sikerült. Kérlek, hívj fel minket: +36 20 286 3061';
+      status.style.color = '#b3261e';
+      status.style.display = 'block';
+    });
   });
 </script>
 </body>
