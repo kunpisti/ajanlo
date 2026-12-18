@@ -76,6 +76,14 @@
     <div class="card"><div class="icon">🏠</div><h3>Házak és külön termékek is</h3><p>Rezsimentes ECO készházak és energetikai felújítás országosan, és minden kiegészítő termék külön is értékesíthető: napelem, mini kazán és sok más energiatakarékos megoldás. Így szinte minden ismerősödnek tudsz ajánlani valamit.</p></div>
   </div>
 
+  <h2>Üzletágaink</h2>
+  <p class="lead">Újként két üzletágba jöhetsz, akár csak az egyikkel foglalkozva is.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🏠</div><h3>Készház üzletág</h3><p>Rezsimentes ECO készházak országosan: közel nulla rezsi, hőszivattyú, napelem, EV-töltő. Aki házat építene, annak kész otthont ajánlhatsz.</p></div>
+    <div class="card"><div class="icon">🔧</div><h3>Lakossági üzletág</h3><p>Wekerle Plusz energetikai felújítás meglévő otthonokra, és minden kiegészítő termék külön is értékesíthető: napelem, mini kazán és sok más energiatakarékos megoldás.</p></div>
+  </div>
+  <p class="note">Van vállalati üzletágunk is — energiakereskedelem és napelemparkok cégeknek, önkormányzatoknak —, de oda kezdő nem tud bekerülni, később is csak az, aki kiérdemli.</p>
+
   <h2>Hogyan működik?</h2>
   <p class="lead">Három lépés, semmi bonyolult.</p>
   <ol class="steps">
@@ -111,6 +119,13 @@
     <input id="telefon" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="+36 ...">
     <label for="telepules">Település, ahol élsz</label>
     <input id="telepules" name="telepules" required placeholder="Pl. Győr">
+    <label for="uzletag">Melyik üzletág érdekel?</label>
+    <select id="uzletag" name="uzletag">
+      <option>Mindkettő</option>
+      <option>Készház üzletág</option>
+      <option>Lakossági üzletág (Wekerle Plusz felújítás)</option>
+      <option>Még nem tudom, beszéljünk róla</option>
+    </select>
     <label for="kor">Hány embert ismersz helyben, akit érdekelhet házépítés vagy felújítás?</label>
     <select id="kor" name="kor">
       <option>Kevesebb mint 10</option>
@@ -150,6 +165,7 @@
     var nev = document.getElementById('nev').value.trim();
     var telefon = document.getElementById('telefon').value.trim();
     var telepules = document.getElementById('telepules').value.trim();
+    var uzletag = document.getElementById('uzletag').value;
     var kor = document.getElementById('kor').value;
     var szint = document.getElementById('szint').value;
     var uzenet = document.getElementById('uzenet').value.trim();
@@ -168,6 +184,7 @@
         'Név': nev,
         'Telefon': telefon,
         'Település': telepules,
+        'Üzletág': uzletag,
         'Kapcsolati kör': kor,
         'Magasabb szint': szint,
         'Üzenet': uzenet || '-'
