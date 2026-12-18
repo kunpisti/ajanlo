@@ -119,15 +119,15 @@
   </div>
 
   <h2 id="jelentkezes">Jelentkezés ajánlónak</h2>
-  <p class="lead">Töltsd ki, és visszahívunk. Ingyenes, semmire nem kötelez.</p>
+  <p class="lead">Töltsd ki, és visszahívunk. Ingyenes, semmire nem kötelez.<br>A <span style="color:#c0392b;font-weight:700">*</span> jelölésű mezők kitöltése kötelező.</p>
   <form id="form">
-    <label for="nev">Neved</label>
+    <label for="nev">Neved <span style="color:#c0392b">*</span></label>
     <input id="nev" name="nev" required autocomplete="name" placeholder="Pl. Kovács János">
-    <label for="telefon">Telefonszámod</label>
+    <label for="telefon">Telefonszámod <span style="color:#c0392b">*</span></label>
     <input id="telefon" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="+36 ...">
-    <label for="email">E-mail-címed</label>
+    <label for="email">E-mail-címed <span style="color:#c0392b">*</span></label>
     <input id="email" name="email" type="email" required autocomplete="email" placeholder="Pl. kovacs.janos@gmail.com">
-    <label for="telepules">Település, ahol élsz</label>
+    <label for="telepules">Település, ahol élsz <span style="color:#c0392b">*</span></label>
     <input id="telepules" name="telepules" required placeholder="Pl. Győr">
     <label for="uzletag">Melyik üzletág érdekel?</label>
     <select id="uzletag" name="uzletag">
@@ -192,9 +192,9 @@
       <option>30 napon belül</option>
       <option>Még nem tudom, beszéljünk róla</option>
     </select>
-    <label for="uzenet">Néhány mondatban mutasd be magad: miért szeretnél ajánlóként csatlakozni, és milyen kapcsolatrendszerre támaszkodnál?</label>
+    <label for="uzenet">Néhány mondatban mutasd be magad: miért szeretnél ajánlóként csatlakozni, és milyen kapcsolatrendszerre támaszkodnál? <span style="color:#c0392b">*</span></label>
     <textarea id="uzenet" name="uzenet" rows="4" required placeholder="Írj magadról néhány mondatot"></textarea>
-    <label class="consent"><input type="checkbox" id="adatkezeles" required> <span>Tudomásul veszem, hogy a jelentkezésem során megadott személyes adataimat a Rezsimentor Hungary Zrt. a jelentkezésem elbírálása és a kapcsolatfelvétel céljából kezeli. A vállalat adatvédelmi szabályzata: <a href="https://rezsimentor.hu/adatvedelmi-es-adatbiztonsagi-szabalyzat/" target="_blank" rel="noopener">Adatkezelési tájékoztató</a></span></label>
+    <label class="consent"><input type="checkbox" id="adatkezeles" required> <span><span style="color:#c0392b;font-weight:700">*</span> Tudomásul veszem, hogy a jelentkezésem során megadott személyes adataimat a Rezsimentor Hungary Zrt. a jelentkezésem elbírálása és a kapcsolatfelvétel céljából kezeli. A vállalat adatvédelmi szabályzata: <a href="https://rezsimentor.hu/adatvedelmi-es-adatbiztonsagi-szabalyzat/" target="_blank" rel="noopener">Adatkezelési tájékoztató</a></span></label>
     <button type="submit" id="submitBtn">Jelentkezem</button>
     <div id="status" class="formnote" style="display:none;font-weight:700;font-size:15px"></div>
   </form>
