@@ -26,6 +26,8 @@
   .hero .small{margin-top:14px;font-size:14px;color:#cfe0d4}
   main{max-width:980px;margin:0 auto;padding:36px 20px 10px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 30px}
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 30px}
+  @media (max-width:640px){.grid4{grid-template-columns:1fr}}
   .card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
   .card .icon{font-size:30px}
   .card h3{margin:10px 0 6px;font-size:19px}
@@ -69,7 +71,7 @@
 </header>
 
 <main>
-  <div class="grid">
+  <div class="grid4">
     <div class="card"><div class="icon">🤝</div><h3>Csak a kapcsolati köröd kell</h3><p>Nem kell értékesítened, nem kell szakmát tanulnod. Te ismered az embereket, mi visszük végig az ügyet. A munka teljes egészében online és telefonon végezhető, otthonról.</p></div>
     <div class="card"><div class="icon">💰</div><h3>Jelentős jutalék minden eladásból</h3><p>Egy ház eladásánál a jutalék komoly összeg, de külön termékek után is jár. A feltételeket előre, világosan elmondjuk.</p></div>
     <div class="card"><div class="icon">📈</div><h3>Léphetsz feljebb is</h3><p>Aki szeretné, magasabb szintre léphet: értékesítő, területi képviselő, tanácsadó — egyre több munkával és jutalékkal.</p></div>
