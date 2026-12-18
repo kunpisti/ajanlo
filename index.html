@@ -161,7 +161,11 @@
       + 'Magasabb szint: ' + szint + '\n'
       + (uzenet ? 'Üzenet: ' + uzenet + '\n' : '')
       + '\nKérlek, hívj vissza!';
-    window.location.href = 'mailto:rezsimenteskeszhaz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=rezsimenteskeszhaz@gmail.com&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var win = window.open(gmail, '_blank');
+    if (!win) {
+      window.location.href = 'mailto:rezsimenteskeszhaz@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
   });
 </script>
 </body>
