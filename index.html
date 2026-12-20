@@ -128,7 +128,7 @@
   </div>
 
   <h2 id="jelentkezes">Jelentkezés ajánlónak</h2>
-  <p class="lead">Töltsd ki, és visszahívunk. Ingyenes, semmire nem kötelez.<br>A <span style="color:#c0392b;font-weight:700">*</span> jelölésű mezők kitöltése kötelező.</p>
+  <p class="lead">Töltsd ki, és e-mailben elküldjük a részleteket. Ingyenes, semmire nem kötelez.<br>A <span style="color:#c0392b;font-weight:700">*</span> jelölésű mezők kitöltése kötelező.</p>
   <form id="form">
     <label for="nev">Neved <span style="color:#c0392b">*</span></label>
     <input id="nev" name="nev" required autocomplete="name" placeholder="Pl. Kovács János">
@@ -247,18 +247,18 @@
         access_key: '25df091d-cf1b-4262-a52c-145188d5861c',
         subject: 'Ajánló jelentkezés – ' + nev + ' (' + telepules + ')',
         from_name: 'Ajánló elkapó oldal',
-        'Név': nev,
-        'Telefon': telefon,
-        'E-mail': email,
+        'nev': nev,
+        'telefon': telefon,
+        'email_cim': email,
         'email': email,
-        'Település': telepules,
-        'Üzletág': uzletag,
-        'Kapcsolati kör': kor,
-        'Magasabb szint': szint,
-        'Vármegye': varmegye || '-',
-        'Tapasztalati területek': terulet || '-',
-        'Kezdés': kezdes,
-        'Üzenet': uzenet || '-'
+        'telepules': telepules,
+        'uzletag': uzletag,
+        'kapcsolati_kor': kor,
+        'magasabb_szint': szint,
+        'varmegye': varmegye || '-',
+        'tapasztalati_teruletek': terulet || '-',
+        'kezdes': kezdes,
+        'uzenet': uzenet || '-'
       })
     }).then(function (r) { return r.json(); }).then(function (data) {
       if (data.success) {
