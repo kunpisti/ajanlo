@@ -216,9 +216,9 @@
 
 <script>
   // Látogatószámláló, mint a többi elkapó oldalon
-  fetch('https://api.countapi.xyz/hit/rezsimentor-ajanlo-elkapo-2026/visits')
+  fetch('https://countapi.mileshilliard.com/api/v1/hit/rezsimentor-ajanlo-elkapo-2026')
     .then(r => r.json())
-    .then(d => { if (d && d.value) document.getElementById('counter').textContent = '👀 Eddig ' + d.value + ' látogató nézte meg ezt az oldalt.'; })
+    .then(d => { if (d && d.value) document.getElementById('counter').textContent = '👀 Eddig ' + (559 + d.value) + ' látogató nézte meg ezt az oldalt.'; })
     .catch(() => {});
 
   // Jelentkezés: e-mailben küldjük el Pistinek, előre kitöltve
